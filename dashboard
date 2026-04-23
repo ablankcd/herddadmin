@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HERDD Leadership Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d0d0f;--bg2:#141417;--bg3:#1c1c21;--bg4:#242429;
+  --border:#2a2a30;--border2:#35353d;
+  --text:#e8e8ec;--text2:#9090a0;--text3:#55555f;
+  --accent:#DD4B2C;--accent2:#b83a20;--accent-bg:rgba(221,75,44,0.1);
+  --gold:#c9a96e;
+  --blue:#4a8fff;--blue-bg:rgba(74,143,255,0.12);
+  --green:#4fbe85;--green-bg:rgba(79,190,133,0.12);
+  --purple:#9b7fff;--purple-bg:rgba(155,127,255,0.12);
+  --red:#ff6b6b;--amber:#f5a623;
+  --radius:8px;--radius-lg:12px;
+  --font:'DM Sans',sans-serif;--font-serif:'DM Serif Display',serif;
+  --sidebar:224px;
+}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;display:flex}
+/* SIDEBAR */
+.sidebar{width:var(--sidebar);min-width:var(--sidebar);background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.sidebar-header{padding:20px 20px 16px;border-bottom:1px solid var(--border)}
+.logo{font-family:var(--font-serif);font-size:24px;color:var(--accent);letter-spacing:0.04em}
+.logo-sub{font-size:10px;color:var(--text3);letter-spacing:0.12em;text-transform:uppercase;margin-top:2px}
+.sidebar-nav{flex:1;overflow-y:auto;padding:12px 0}
+.nav-section{padding:8px 16px 4px;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3)}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 16px;cursor:pointer;color:var(--text2);transition:all 0.15s;border-left:2px solid transparent;font-size:13px}
+.nav-item:hover{color:var(--text);background:var(--bg3)}
+.nav-item.active{color:var(--accent);background:rgba(221,75,44,0.08);border-left-color:var(--accent)}
+.nav-icon{width:16px;height:16px;opacity:0.7;flex-shrink:0}
+.nav-item.active .nav-icon{opacity:1}
+.nav-badge{margin-left:auto;background:var(--bg4);color:var(--text2);font-size:10px;padding:2px 6px;border-radius:10px}
+.sidebar-footer{padding:16px;border-top:1px solid var(--border)}
+.version{font-size:10px;color:var(--text3);letter-spacing:0.08em}
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.topbar{padding:14px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;background:var(--bg2);flex-shrink:0}
+.topbar-title{font-family:var(--font-serif);font-size:18px;color:var(--text);margin-right:auto}
+.topbar-title span{color:var(--accent)}
+.search-wrap{position:relative}
+.search-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text3);width:14px;height:14px}
+.search-input{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:7px 12px 7px 32px;color:var(--text);font-family:var(--font);font-size:13px;width:220px;outline:none;transition:border-color 0.15s}
+.search-input::placeholder{color:var(--text3)}
+.search-input:focus{border-color:var(--border2)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:var(--radius);font-family:var(--font);font-size:13px;cursor:pointer;transition:all 0.15s;border:none;font-weight:400}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent2)}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border)}
+.btn-ghost:hover{background:var(--bg3);color:var(--text)}
+.btn-danger{background:rgba(255,107,107,0.1);color:var(--red);border:1px solid rgba(255,107,107,0.2)}
+.btn-danger:hover{background:rgba(255,107,107,0.2)}
+.btn-sm{padding:5px 10px;font-size:12px}
+.btn-xs{padding:3px 8px;font-size:11px}
+/* CONTENT */
+.content{flex:1;display:flex;overflow:hidden}
+.panel{width:360px;min-width:360px;border-left:1px solid var(--border);background:var(--bg2);overflow-y:auto;display:flex;flex-direction:column}
+.panel.hidden{display:none}
+/* FILTERS */
+.filter-bar{padding:12px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg2)}
+.filter-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:20px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:12px;cursor:pointer;transition:all 0.15s}
+.filter-chip:hover{border-color:var(--border2);color:var(--text)}
+.filter-chip.active{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+.filter-chip .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+select.filter-select{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:5px 10px;color:var(--text2);font-family:var(--font);font-size:12px;outline:none;cursor:pointer}
+/* TABLE */
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table th{padding:10px 16px;text-align:left;color:var(--text3);font-weight:400;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;border-bottom:1px solid var(--border);background:var(--bg2);position:sticky;top:0;z-index:2;white-space:nowrap}
+.data-table td{padding:11px 16px;border-bottom:1px solid var(--border);vertical-align:middle}
+.data-table tr{cursor:pointer;transition:background 0.1s}
+.data-table tr:hover td{background:var(--bg3)}
+.data-table tr.selected td{background:rgba(221,75,44,0.05)}
+.herdd-id{font-family:monospace;font-size:11px;color:var(--text3);font-weight:400;letter-spacing:0.03em}
+.person-name{font-weight:500;color:var(--text);font-size:13px}
+.co-text{color:var(--text2);font-size:12px}
+.role-text{color:var(--text2);font-size:12px}
+/* TAGS */
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:400;white-space:nowrap}
+.tag-blue{background:var(--blue-bg);color:var(--blue)}
+.tag-green{background:var(--green-bg);color:var(--green)}
+.tag-purple{background:var(--purple-bg);color:var(--purple)}
+/* INFLUENCE */
+.influence-bar{display:flex;gap:3px;align-items:center}
+.inf-dot{width:8px;height:8px;border-radius:50%}
+.inf-on{background:var(--gold)}
+.inf-off{background:var(--bg4)}
+/* STAGE */
+.stage-pill{padding:3px 9px;border-radius:20px;font-size:11px;display:inline-block}
+.stage-cold{background:rgba(144,144,160,0.12);color:#9090a0}
+.stage-warm{background:rgba(245,166,35,0.12);color:var(--amber)}
+.stage-active{background:rgba(79,190,133,0.12);color:var(--green)}
+.stage-core{background:rgba(201,169,110,0.15);color:var(--gold)}
+.stage-reached{background:rgba(74,143,255,0.12);color:var(--blue)}
+.stage-proposed{background:rgba(155,127,255,0.12);color:var(--purple)}
+.stage-negotiation{background:rgba(245,166,35,0.15);color:var(--amber)}
+.stage-approved{background:rgba(79,190,133,0.15);color:var(--green)}
+.stage-complete{background:rgba(201,169,110,0.2);color:var(--gold)}
+/* ACTIONS */
+.action-suggest{font-size:11px;color:var(--text3);display:flex;flex-direction:column;gap:3px}
+.action-high{color:var(--green)}
+.action-med{color:var(--amber)}
+/* PANEL */
+.panel-header{padding:20px;border-bottom:1px solid var(--border);flex-shrink:0}
+.panel-close{float:right;cursor:pointer;color:var(--text3);background:none;border:none;font-size:20px;line-height:1;padding:0}
+.panel-close:hover{color:var(--text)}
+.panel-id{font-size:11px;color:var(--text3);font-family:monospace;letter-spacing:0.05em}
+.panel-name{font-family:var(--font-serif);font-size:22px;color:var(--text);margin-top:4px}
+.panel-role{font-size:13px;color:var(--text2);margin-top:2px}
+.panel-section{padding:16px 20px;border-bottom:1px solid var(--border)}
+.panel-section-title{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.meta-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;font-size:13px}
+.meta-label{color:var(--text3);width:90px;flex-shrink:0;font-size:12px;padding-top:1px}
+.meta-value{color:var(--text2)}
+.tags-panel{display:flex;flex-wrap:wrap;gap:6px}
+.timeline-item{display:flex;gap:12px;margin-bottom:14px;position:relative}
+.timeline-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:5px}
+.timeline-line{position:absolute;left:3px;top:13px;bottom:-14px;width:1px;background:var(--border)}
+.timeline-item:last-child .timeline-line{display:none}
+.timeline-content{flex:1}
+.timeline-event{font-size:13px;color:var(--text);font-weight:500}
+.timeline-date{font-size:11px;color:var(--text3);margin-top:2px}
+.timeline-tag{display:inline-block;margin-top:4px}
+.recommend-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:8px}
+.recommend-product{font-weight:500;font-size:13px;color:var(--text)}
+.recommend-reason{font-size:11px;color:var(--text2);margin-top:4px;line-height:1.5}
+.recommend-priority{display:inline-block;font-size:10px;padding:2px 7px;border-radius:10px;margin-top:6px}
+.priority-high{background:rgba(79,190,133,0.15);color:var(--green)}
+.priority-med{background:rgba(245,166,35,0.12);color:var(--amber)}
+.notes-area{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:10px;color:var(--text);font-family:var(--font);font-size:13px;resize:vertical;min-height:80px;outline:none;line-height:1.6}
+.notes-area::placeholder{color:var(--text3)}
+.notes-area:focus{border-color:var(--border2)}
+/* ANALYTICS */
+.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20px}
+.stat-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px}
+.stat-num{font-family:var(--font-serif);font-size:32px;color:var(--accent);line-height:1}
+.stat-label{font-size:11px;color:var(--text3);margin-top:6px;letter-spacing:0.04em;text-transform:uppercase}
+.stat-sub{font-size:12px;color:var(--text2);margin-top:4px}
+.chart-bar-wrap{padding:0 20px 20px}
+.chart-title{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);margin-bottom:14px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bar-label{font-size:12px;color:var(--text2);width:90px;text-align:right;flex-shrink:0}
+.bar-track{flex:1;height:6px;background:var(--bg4);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;background:var(--accent);transition:width 0.4s ease}
+.bar-val{font-size:11px;color:var(--text3);width:24px}
+/* BRIEFS */
+.briefs-table{width:100%;border-collapse:collapse;font-size:13px}
+.briefs-table th{padding:10px 16px;text-align:left;color:var(--text3);font-weight:400;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;border-bottom:1px solid var(--border);background:var(--bg2);position:sticky;top:0;z-index:2}
+.briefs-table td{padding:10px 16px;border-bottom:1px solid var(--border);vertical-align:middle}
+.briefs-table tr:hover td{background:var(--bg3)}
+.converted-yes{color:var(--green);font-size:11px}
+.converted-no{color:var(--text3);font-size:11px}
+.eng-pill{padding:2px 8px;border-radius:10px;font-size:11px}
+.eng-opened{background:rgba(144,144,160,0.1);color:#9090a0}
+.eng-engaged{background:rgba(245,166,35,0.1);color:var(--amber)}
+.eng-active{background:rgba(79,190,133,0.1);color:var(--green)}
+/* EVENTS */
+.event-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;cursor:pointer;transition:border-color 0.15s;position:relative}
+.event-card:hover{border-color:var(--border2)}
+.event-type{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px}
+.event-huddle{color:var(--blue)}
+.event-salon{color:var(--purple)}
+.event-masterclass{color:var(--green)}
+.event-name{font-weight:500;font-size:14px;color:var(--text);margin-bottom:4px}
+.event-date{font-size:12px;color:var(--text3)}
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:100;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.2s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:28px;width:560px;max-width:95vw;max-height:90vh;overflow-y:auto}
+.modal-wide{width:720px}
+.modal h2{font-family:var(--font-serif);font-size:20px;margin-bottom:20px;color:var(--text)}
+.form-row{margin-bottom:14px}
+.form-label{display:block;font-size:12px;color:var(--text3);margin-bottom:5px;letter-spacing:0.04em}
+.form-input{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;color:var(--text);font-family:var(--font);font-size:13px;outline:none;transition:border-color 0.15s}
+.form-input:focus{border-color:var(--border2)}
+.form-select{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;color:var(--text);font-family:var(--font);font-size:13px;outline:none;cursor:pointer;appearance:none}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:14px}
+.tag-select{display:flex;flex-wrap:wrap;gap:6px}
+.tag-opt{padding:4px 10px;border-radius:20px;border:1px solid var(--border);font-size:11px;cursor:pointer;color:var(--text2);transition:all 0.12s}
+.tag-opt.sel-blue{border-color:var(--blue);background:var(--blue-bg);color:var(--blue)}
+.tag-opt.sel-green{border-color:var(--green);background:var(--green-bg);color:var(--green)}
+.tag-opt.sel-purple{border-color:var(--purple);background:var(--purple-bg);color:var(--purple)}
+.form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}
+/* MODAL TABS */
+.modal-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:20px}
+.modal-tab{padding:8px 16px;font-size:13px;cursor:pointer;color:var(--text2);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.15s}
+.modal-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.modal-tab-content{display:none}
+.modal-tab-content.active{display:block}
+/* SPONSOR CARD */
+.sponsor-entry{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:8px;position:relative}
+.sponsor-remove{position:absolute;top:10px;right:10px;background:none;border:none;color:var(--text3);cursor:pointer;font-size:16px;line-height:1}
+.sponsor-remove:hover{color:var(--red)}
+/* CHECKLIST */
+.checklist-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.checklist-item:last-child{border-bottom:none}
+.checklist-check{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--border2);background:var(--bg3);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.15s;margin-top:1px}
+.checklist-check.done{background:var(--accent);border-color:var(--accent)}
+.checklist-check.done::after{content:'✓';color:#fff;font-size:11px}
+.checklist-label{font-size:13px;color:var(--text)}
+.checklist-desc{font-size:11px;color:var(--text3);margin-top:3px;line-height:1.5}
+/* EVENT DETAIL PANEL */
+.event-detail{position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:90;display:flex;align-items:stretch;justify-content:flex-end;opacity:0;pointer-events:none;transition:opacity 0.2s}
+.event-detail.open{opacity:1;pointer-events:all}
+.event-detail-inner{width:680px;background:var(--bg2);border-left:1px solid var(--border);overflow-y:auto;display:flex;flex-direction:column}
+.evt-header{padding:24px 28px 20px;border-bottom:1px solid var(--border);flex-shrink:0}
+.evt-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);flex-shrink:0}
+.evt-tab{padding:12px 20px;font-size:13px;cursor:pointer;color:var(--text2);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.15s}
+.evt-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.evt-body{flex:1;overflow-y:auto;padding:20px 28px}
+/* TAGS MANAGER */
+.tag-manager-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;padding:20px}
+.tag-group{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px}
+.tag-group-title{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px;font-weight:500}
+.tag-group.engagement .tag-group-title{color:var(--blue)}
+.tag-group.eligibility .tag-group-title{color:var(--green)}
+.tag-group.influence .tag-group-title{color:var(--purple)}
+.tag-list-item{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--text2)}
+.tag-list-item:last-child{border-bottom:none}
+.tag-count{font-size:11px;color:var(--text3)}
+/* CSV UPLOAD */
+.upload-area{border:1.5px dashed var(--border2);border-radius:var(--radius);padding:24px;text-align:center;cursor:pointer;transition:border-color 0.15s;margin-bottom:12px}
+.upload-area:hover{border-color:var(--accent)}
+.upload-area.dragover{border-color:var(--accent);background:var(--accent-bg)}
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--bg4);border:1px solid var(--border2);border-radius:var(--radius);padding:10px 18px;font-size:13px;color:var(--text);z-index:200;opacity:0;transition:all 0.2s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* DIVIDER */
+.section-divider{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);padding:6px 0 10px;border-bottom:1px solid var(--border);margin-bottom:14px}
+/* SGD/PHP display */
+.currency-row{display:flex;gap:12px;align-items:center}
+.currency-badge{background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius);padding:5px 10px;font-size:12px;color:var(--text2)}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:10px}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">HERDD</div>
+    <div class="logo-sub">Leadership Intelligence</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Intelligence</div>
+    <div class="nav-item active" onclick="showView('people')">
+      <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+      People Database
+      <span class="nav-badge" id="people-count">0</span>
+    </div>
+    <div class="nav-item" onclick="showView('briefs')">
+      <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 9v.906a2.25 2.25 0 01-1.183 1.981l-6.478 3.488M2.25 9v.906a2.25 2.25 0 001.183 1.981l6.478 3.488m8.839 2.51l-4.66-2.51m0 0l-1.023-.55a2.25 2.25 0 00-2.134 0l-1.022.55m0 0l-4.661 2.51m16.5 1.615a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V8.844a2.25 2.25 0 011.183-1.98l7.5-4.04a2.25 2.25 0 012.134 0l7.5 4.04a2.25 2.25 0 011.183 1.98V19.5z"/></svg>
+      Boardroom Briefs
+      <span class="nav-badge" id="briefs-count">0</span>
+    </div>
+    <div class="nav-item" onclick="showView('events')">
+      <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
+      Events
+    </div>
+    <div class="nav-section">System</div>
+    <div class="nav-item" onclick="showView('tags')">
+      <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6z"/></svg>
+      Tags Manager
+    </div>
+    <div class="nav-item" onclick="showView('analytics')">
+      <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+      Analytics
+    </div>
+  </nav>
+  <div class="sidebar-footer"><div class="version">HERDD Intelligence v2.0</div></div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <div class="topbar-title" id="view-title">People <span>Database</span></div>
+    <div class="search-wrap" id="search-wrap">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+      <input class="search-input" type="text" placeholder="Search people, companies…" id="search-input" oninput="filterPeople()">
+    </div>
+    <button class="btn btn-primary" id="add-btn" onclick="openAddModal()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+      Add Person
+    </button>
+  </div>
+
+  <div class="content">
+    <!-- PEOPLE VIEW -->
+    <div id="view-people" style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+      <div class="filter-bar">
+        <select class="filter-select" onchange="filterPeople()" id="filter-stage">
+          <option value="">All Stages</option>
+          <option>Cold</option><option>Warm</option><option>Active</option><option>Core</option>
+          <option>Reached Out</option><option>Proposed</option><option>Negotiation</option><option>Approved</option><option>Complete</option>
+        </select>
+        <select class="filter-select" onchange="filterPeople()" id="filter-industry">
+          <option value="">All Industries</option>
+          <option>FMCG</option><option>Tech</option><option>Health</option><option>Policy</option><option>Finance</option>
+        </select>
+        <select class="filter-select" onchange="filterPeople()" id="filter-influence">
+          <option value="">All Influence</option>
+          <option value="5">Level 5</option><option value="4">Level 4+</option><option value="3">Level 3+</option>
+        </select>
+        <div class="filter-chip" onclick="toggleTagFilter('Brief Subscriber',this)"><span class="dot"></span>Brief Subscriber</div>
+        <div class="filter-chip" onclick="toggleTagFilter('Huddle Eligible',this)"><span class="dot"></span>Huddle Eligible</div>
+        <div class="filter-chip" onclick="toggleTagFilter('Salon Eligible',this)"><span class="dot"></span>Salon Eligible</div>
+      </div>
+      <div style="flex:1;overflow:auto">
+        <table class="data-table" id="people-table">
+          <thead>
+            <tr>
+              <th>HERDD ID</th>
+              <th>Name</th>
+              <th>Company</th>
+              <th>Role</th>
+              <th>Industry</th>
+              <th>Influence</th>
+              <th>Stage</th>
+              <th>Next Action</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="people-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BRIEFS VIEW -->
+    <div id="view-briefs" style="flex:1;overflow:auto;display:none">
+      <div style="padding:16px 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);background:var(--bg2)">
+        <span style="font-size:12px;color:var(--text3);margin-right:auto">Inbound subscribers from Beehiiv</span>
+        <label class="btn btn-ghost btn-sm" style="cursor:pointer">
+          <svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
+          Import CSV
+          <input type="file" accept=".csv" id="csv-upload" style="display:none" onchange="handleCSV(event)">
+        </label>
+        <button class="btn btn-primary btn-sm" onclick="openAddBriefModal()">+ Add Subscriber</button>
+      </div>
+      <div id="csv-preview" style="display:none;padding:12px 20px;background:rgba(79,190,133,0.06);border-bottom:1px solid var(--border);font-size:12px;color:var(--green)"></div>
+      <table class="briefs-table">
+        <thead><tr><th>Name</th><th>Company</th><th>Role</th><th>Industry</th><th>Signup Date</th><th>Engagement</th><th>HERDD ID</th><th></th></tr></thead>
+        <tbody id="briefs-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- EVENTS VIEW -->
+    <div id="view-events" style="flex:1;overflow:auto;display:none">
+      <div style="padding:16px 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);background:var(--bg2)">
+        <span style="font-size:12px;color:var(--text3);margin-right:auto">Click any event for full details, sponsors & reporting</span>
+        <button class="btn btn-primary btn-sm" onclick="openAddEventModal()">+ Log Event</button>
+      </div>
+      <div style="padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px" id="events-grid"></div>
+    </div>
+
+    <!-- TAGS VIEW -->
+    <div id="view-tags" style="flex:1;overflow:auto;display:none">
+      <div class="tag-manager-grid" id="tags-grid"></div>
+    </div>
+
+    <!-- ANALYTICS VIEW -->
+    <div id="view-analytics" style="flex:1;overflow:auto;display:none">
+      <div class="analytics-grid" id="analytics-grid"></div>
+      <div class="chart-bar-wrap" id="analytics-charts"></div>
+    </div>
+
+    <!-- PROFILE PANEL -->
+    <aside class="panel hidden" id="profile-panel">
+      <div class="panel-header">
+        <button class="panel-close" onclick="closePanel()">×</button>
+        <div class="panel-id" id="p-id"></div>
+        <div class="panel-name" id="p-name"></div>
+        <div class="panel-role" id="p-role"></div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-section-title">Identity</div>
+        <div class="meta-row"><span class="meta-label">Company</span><span class="meta-value" id="p-company"></span></div>
+        <div class="meta-row"><span class="meta-label">Industry</span><span class="meta-value" id="p-industry"></span></div>
+        <div class="meta-row"><span class="meta-label">Stage</span><span class="meta-value" id="p-stage"></span></div>
+        <div class="meta-row"><span class="meta-label">Source</span><span class="meta-value" id="p-source"></span></div>
+        <div class="meta-row"><span class="meta-label">Influence</span><span class="meta-value" id="p-influence"></span></div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-section-title">Tags</div>
+        <div class="tags-panel" id="p-tags"></div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-section-title">
+          Engagement History
+          <button class="btn btn-ghost btn-xs" onclick="openAddEngagementModal()">+ Add</button>
+        </div>
+        <div id="p-timeline"></div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-section-title">Recommended Next Engagements</div>
+        <div id="p-recommendations"></div>
+      </div>
+      <div class="panel-section" style="border-bottom:none">
+        <div class="panel-section-title">Notes</div>
+        <textarea class="notes-area" placeholder="Add notes about this contact…" id="p-notes" onblur="saveNotes()"></textarea>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<!-- ADD PERSON MODAL -->
+<div class="modal-overlay" id="add-modal">
+  <div class="modal">
+    <h2>Add to HERDD Network</h2>
+    <div class="form-row-2">
+      <div><label class="form-label">Full Name *</label><input class="form-input" id="f-name" placeholder="Jane Dela Cruz"></div>
+      <div><label class="form-label">Company *</label><input class="form-input" id="f-company" placeholder="Reckitt Benckiser"></div>
+    </div>
+    <div class="form-row-2">
+      <div><label class="form-label">Role / Title</label><input class="form-input" id="f-role" placeholder="VP Corporate Affairs"></div>
+      <div><label class="form-label">Industry</label>
+        <select class="form-select" id="f-industry"><option>FMCG</option><option>Tech</option><option>Health</option><option>Policy</option><option>Finance</option></select>
+      </div>
+    </div>
+    <div class="form-row-2">
+      <div><label class="form-label">Influence Level (1–5)</label>
+        <select class="form-select" id="f-influence"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+      </div>
+      <div><label class="form-label">Relationship Stage</label>
+        <select class="form-select" id="f-stage">
+          <option>Cold</option><option>Warm</option><option>Active</option><option>Core</option>
+          <option>Reached Out</option><option>Proposed</option><option>Negotiation</option><option>Approved</option><option>Complete</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row"><label class="form-label">Engagement Source</label>
+      <select class="form-select" id="f-source"><option>Boardroom Briefs</option><option>Event</option><option>Referral</option><option>Direct Outreach</option></select>
+    </div>
+    <div class="form-row">
+      <label class="form-label" style="color:var(--blue)">Engagement Tags</label>
+      <div class="tag-select" id="tag-eng">
+        <div class="tag-opt" onclick="toggleTag(this,'eng')">Brief Subscriber</div>
+        <div class="tag-opt" onclick="toggleTag(this,'eng')">Huddle Participant</div>
+        <div class="tag-opt" onclick="toggleTag(this,'eng')">Salon Guest</div>
+        <div class="tag-opt" onclick="toggleTag(this,'eng')">Masterclass Participant</div>
+      </div>
+    </div>
+    <div class="form-row">
+      <label class="form-label" style="color:var(--green)">Eligibility Tags</label>
+      <div class="tag-select" id="tag-elig">
+        <div class="tag-opt" onclick="toggleTag(this,'elig')">Huddle Eligible</div>
+        <div class="tag-opt" onclick="toggleTag(this,'elig')">Salon Eligible</div>
+        <div class="tag-opt" onclick="toggleTag(this,'elig')">Masterclass Eligible</div>
+        <div class="tag-opt" onclick="toggleTag(this,'elig')">Faculty Eligible</div>
+      </div>
+    </div>
+    <div class="form-row">
+      <label class="form-label" style="color:var(--purple)">Influence Tags</label>
+      <div class="tag-select" id="tag-inf">
+        <div class="tag-opt" onclick="toggleTag(this,'inf')">Corporate Affairs Leader</div>
+        <div class="tag-opt" onclick="toggleTag(this,'inf')">ESG Lead</div>
+        <div class="tag-opt" onclick="toggleTag(this,'inf')">Policy Influencer</div>
+        <div class="tag-opt" onclick="toggleTag(this,'inf')">Decision Maker</div>
+        <div class="tag-opt" onclick="toggleTag(this,'inf')">Emerging Leader</div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeModal('add-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="savePerson()">Add to Network</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD ENGAGEMENT MODAL -->
+<div class="modal-overlay" id="engagement-modal">
+  <div class="modal">
+    <h2>Add Engagement Entry</h2>
+    <div class="form-row"><label class="form-label">Event / Activity *</label><input class="form-input" id="eng-event" placeholder="Attended Corporate Affairs Huddle Q2"></div>
+    <div class="form-row-2">
+      <div><label class="form-label">Date</label><input class="form-input" type="date" id="eng-date"></div>
+      <div><label class="form-label">Tag / Category</label>
+        <select class="form-select" id="eng-tag">
+          <option>Brief Subscriber</option><option>Huddle Participant</option><option>Salon Guest</option>
+          <option>Masterclass Participant</option><option>Referral</option><option>Event</option>
+          <option>Faculty</option><option>New Entry</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row"><label class="form-label">Notes (optional)</label><input class="form-input" id="eng-notes" placeholder="Any additional context…"></div>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeModal('engagement-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveEngagement()">Save Entry</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD BRIEF MODAL -->
+<div class="modal-overlay" id="brief-modal">
+  <div class="modal">
+    <h2>Add Brief Subscriber</h2>
+    <div class="form-row-2">
+      <div><label class="form-label">Name *</label><input class="form-input" id="b-name" placeholder="Maria Santos"></div>
+      <div><label class="form-label">Email *</label><input class="form-input" id="b-email" placeholder="maria@company.com"></div>
+    </div>
+    <div class="form-row-2">
+      <div><label class="form-label">Company</label><input class="form-input" id="b-company" placeholder="Company name"></div>
+      <div><label class="form-label">Role</label><input class="form-input" id="b-role" placeholder="Title"></div>
+    </div>
+    <div class="form-row-2">
+      <div><label class="form-label">Industry</label>
+        <select class="form-select" id="b-industry"><option>FMCG</option><option>Tech</option><option>Health</option><option>Policy</option><option>Finance</option></select>
+      </div>
+      <div><label class="form-label">Engagement Level</label>
+        <select class="form-select" id="b-engagement"><option>Opened</option><option>Engaged</option><option>Active</option></select>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeModal('brief-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveBrief()">Add Subscriber</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD EVENT MODAL -->
+<div class="modal-overlay" id="event-modal">
+  <div class="modal modal-wide">
+    <h2>Log Event</h2>
+    <div class="form-row-2">
+      <div><label class="form-label">Event Name *</label><input class="form-input" id="e-name" placeholder="Corporate Affairs Huddle Q2"></div>
+      <div><label class="form-label">Type</label>
+        <select class="form-select" id="e-type"><option>Huddle</option><option>Salon</option><option>Masterclass</option><option>Brief</option></select>
+      </div>
+    </div>
+    <div class="form-row-3">
+      <div><label class="form-label">Date</label><input class="form-input" type="date" id="e-date"></div>
+      <div><label class="form-label">Venue / City</label><input class="form-input" id="e-venue" placeholder="Singapore"></div>
+      <div><label class="form-label">Participants</label><input class="form-input" type="number" id="e-participants" placeholder="20" min="1"></div>
+    </div>
+    <div class="form-row-3">
+      <div><label class="form-label">Cost (SGD)</label><input class="form-input" type="number" id="e-cost" placeholder="0"></div>
+      <div><label class="form-label">Revenue (SGD)</label><input class="form-input" type="number" id="e-revenue" placeholder="0"></div>
+      <div><label class="form-label">Status</label>
+        <select class="form-select" id="e-status"><option>Proposal</option><option>Negotiated</option><option>Ongoing</option><option>Project Close</option></select>
+      </div>
+    </div>
+    <div class="form-row"><label class="form-label">Description</label><input class="form-input" id="e-desc" placeholder="Brief description of the event"></div>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeModal('event-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveEvent()">Log Event</button>
+    </div>
+  </div>
+</div>
+
+<!-- EVENT DETAIL PANEL -->
+<div class="event-detail" id="event-detail">
+  <div class="event-detail-inner">
+    <div class="evt-header">
+      <button style="background:none;border:none;color:var(--text3);font-size:22px;cursor:pointer;float:right;margin-top:-4px" onclick="closeEventDetail()">×</button>
+      <div id="ed-type" style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px"></div>
+      <div id="ed-name" style="font-family:var(--font-serif);font-size:24px;color:var(--text);margin-bottom:4px"></div>
+      <div id="ed-meta" style="font-size:13px;color:var(--text2)"></div>
+      <div style="display:flex;gap:8px;margin-top:14px" id="ed-actions"></div>
+    </div>
+    <div class="evt-tabs">
+      <div class="evt-tab active" onclick="switchEvtTab('overview',this)">Overview</div>
+      <div class="evt-tab" onclick="switchEvtTab('sponsors',this)">Sponsors</div>
+      <div class="evt-tab" onclick="switchEvtTab('report',this)">Report Checklist</div>
+    </div>
+    <div class="evt-body">
+      <div id="etab-overview"></div>
+      <div id="etab-sponsors" style="display:none"></div>
+      <div id="etab-report" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============ DATA ============
+const SGD_PHP = 41.5;
+
+let people = [
+  {id:'HERDD-0001',name:'Camille Reyes',company:'Reckitt Benckiser',role:'VP Corporate Affairs',industry:'FMCG',influence:5,stage:'Core',source:'Boardroom Briefs',tags:['Brief Subscriber','Corporate Affairs Leader','Huddle Eligible','Salon Eligible','Decision Maker'],notes:'Key connector in FMCG space. Potential faculty for Q3 Masterclass.',timeline:[{event:'Joined HERDD Brief',date:'2026-01-10',tag:'Brief Subscriber'},{event:'Attended Corporate Affairs Huddle',date:'2026-02-14',tag:'Huddle Participant'},{event:'Invited to Leadership Salon',date:'2026-03-06',tag:'Salon Guest'}]},
+  {id:'HERDD-0002',name:'David Tan',company:'GovTech Singapore',role:'Director, Policy Innovation',industry:'Policy',influence:4,stage:'Active',source:'Referral',tags:['Policy Influencer','Huddle Participant','Salon Eligible','Brief Subscriber'],notes:'Strong policy network. Explore co-faculty opportunity.',timeline:[{event:'Referred by Camille Reyes',date:'2026-02-01',tag:'Referral'},{event:'Attended Salon: Future of Work',date:'2026-03-06',tag:'Salon Guest'}]},
+  {id:'HERDD-0003',name:'Priya Mehta',company:'Unilever APAC',role:'Head of Sustainability & ESG',industry:'FMCG',influence:4,stage:'Warm',source:'Event',tags:['ESG Lead','Brief Subscriber','Salon Eligible','Masterclass Eligible'],notes:'Met at SG Sustainability Forum.',timeline:[{event:'Met at Sustainability Forum',date:'2026-01-20',tag:'Event'},{event:'Subscribed to Brief',date:'2026-02-05',tag:'Brief Subscriber'}]},
+  {id:'HERDD-0004',name:'James Ong',company:'Grab Holdings',role:'Chief People Officer',industry:'Tech',influence:5,stage:'Approved',source:'Direct Outreach',tags:['Decision Maker','Masterclass Participant','Faculty Eligible','Huddle Eligible'],notes:'Interested in co-designing next Masterclass module.',timeline:[{event:'Joined via Direct Outreach',date:'2025-11-01',tag:'New Entry'},{event:'Attended Masterclass: Future Leaders',date:'2026-01-20',tag:'Masterclass Participant'},{event:'Nominated as Faculty',date:'2026-03-15',tag:'Faculty'}]},
+  {id:'HERDD-0005',name:'Aisha Khalid',company:'Petronas',role:'GM, Corporate Sustainability',industry:'Health',influence:3,stage:'Reached Out',source:'Boardroom Briefs',tags:['ESG Lead','Brief Subscriber','Emerging Leader'],notes:'Rising profile in ESG.',timeline:[{event:'Subscribed to Brief',date:'2026-02-10',tag:'Brief Subscriber'}]},
+  {id:'HERDD-0006',name:'Rafael Santos',company:'San Miguel Corporation',role:'SVP Government Relations',industry:'Policy',influence:4,stage:'Core',source:'Referral',tags:['Policy Influencer','Corporate Affairs Leader','Salon Guest','Huddle Eligible','Decision Maker'],notes:'Core network anchor for Philippines.',timeline:[{event:'Referred by David Tan',date:'2025-12-10',tag:'Referral'},{event:'Salon: Leaders in Governance',date:'2026-02-20',tag:'Salon Guest'}]},
+  {id:'HERDD-0007',name:'Ning Zhang',company:'ByteDance',role:'Head of Policy APAC',industry:'Tech',influence:3,stage:'Cold',source:'Event',tags:['Policy Influencer','Emerging Leader'],notes:'Initial connection at Tech for Good event.',timeline:[{event:'Met at Tech for Good Summit',date:'2026-03-10',tag:'Event'}]},
+];
+
+let briefs = [
+  {name:'Siti Rahma',email:'siti@mnc.com',company:'MNC Asia',role:'HR Director',industry:'FMCG',date:'2026-01-10',engagement:'Active',hid:'HERDD-0008'},
+  {name:'Kevin Lim',email:'kevin@startupsg.com',company:'Startup SG',role:'Founder',industry:'Tech',date:'2026-02-03',engagement:'Engaged',hid:''},
+  {name:'Fatima Al-Hassan',email:'fatima@gov.sg',company:'Ministry of Health',role:'Senior Policy Officer',industry:'Policy',date:'2026-02-18',engagement:'Opened',hid:''},
+  {name:'Carlos Mendoza',email:'carlos@ayala.ph',company:'Ayala Corporation',role:'Chief Strategy Officer',industry:'Finance',date:'2026-03-01',engagement:'Active',hid:'HERDD-0009'},
+];
+
+let events = [
+  {id:'EVT-001',name:'Corporate Affairs Huddle Q1',type:'Huddle',date:'2026-02-14',venue:'Singapore',participants:18,desc:'Quarterly gathering for Corporate Affairs leaders in Singapore.',cost:4500,revenue:6000,status:'Project Close',reportChecklist:{exec:true,stakeholder:false,message:true,media:false,pipeline:false,insights:false,nextsteps:true},sponsors:[{name:'Reckitt Benckiser',contact:'Camille Reyes',tier:'Title',type:'Cash',amountSgd:3000,report:true},{name:'GovTech SG',contact:'David Tan',tier:'Community Partner',type:'In Kind',amountSgd:500,report:false}]},
+  {id:'EVT-002',name:'Leadership Salon: Future of Work',type:'Salon',date:'2026-03-06',venue:'Singapore',participants:24,desc:'Curated dinner conversation on hybrid leadership and organisational design.',cost:8000,revenue:10000,status:'Project Close',reportChecklist:{exec:true,stakeholder:true,message:true,media:false,pipeline:false,insights:false,nextsteps:false},sponsors:[{name:'Unilever APAC',contact:'Priya Mehta',tier:'Supporting Sponsor',type:'Cash',amountSgd:5000,report:true}]},
+  {id:'EVT-003',name:'Masterclass: Future Leaders Programme',type:'Masterclass',date:'2026-01-20',venue:'Singapore',participants:30,desc:'Inaugural HERDD Masterclass on next-generation leadership competencies.',cost:12000,revenue:18000,status:'Project Close',reportChecklist:{exec:true,stakeholder:true,message:true,media:true,pipeline:true,insights:false,nextsteps:true},sponsors:[]},
+  {id:'EVT-004',name:'Corporate Affairs Huddle Q2',type:'Huddle',date:'2026-04-10',venue:'Singapore',participants:0,desc:'Focus: Navigating political risk in Southeast Asia.',cost:5000,revenue:0,status:'Negotiated',reportChecklist:{exec:false,stakeholder:false,message:false,media:false,pipeline:false,insights:false,nextsteps:false},sponsors:[]},
+  {id:'EVT-005',name:'ESG Salon: Responsible Business',type:'Salon',date:'2026-03-22',venue:'Manila, Philippines',participants:16,desc:'Intimate roundtable on ESG strategy and reporting.',cost:6000,revenue:7500,status:'Ongoing',reportChecklist:{exec:false,stakeholder:false,message:false,media:false,pipeline:false,insights:false,nextsteps:false},sponsors:[]},
+];
+
+let nextId = 10;
+let nextEvtId = 6;
+let activeTagFilters = [];
+let selectedPersonId = null;
+let selectedEventId = null;
+let currentEngagementPersonId = null;
+
+const REPORT_ITEMS = [
+  {key:'exec',label:'Executive Summary',desc:'1-page document: outcomes vs. objectives'},
+  {key:'stakeholder',label:'Stakeholder Engagement Breakdown',desc:'Who attended, their seniority, sectors represented'},
+  {key:'message',label:'Key Message Delivery Assessment',desc:'Were HERDD\'s core messages communicated effectively?'},
+  {key:'media',label:'Media Coverage Analysis',desc:'Press mentions, social amplification, digital reach'},
+  {key:'pipeline',label:'Relationship Pipeline / Follow-ups',desc:'New connections, warm leads, next-step commitments'},
+  {key:'insights',label:'Qualitative Insights',desc:'What changed or shifted because of this event?'},
+  {key:'nextsteps',label:'Clear Next Steps',desc:'What happens now — actions, timelines, owners'},
+];
+
+// ============ ELIGIBILITY ENGINE ============
+function getRecommendations(person) {
+  const t = person.tags;
+  const recs = [];
+  if(t.includes('Corporate Affairs Leader') && ['Warm','Active','Core'].includes(person.stage))
+    recs.push({product:'Huddle + Leadership Salon',reason:'Corporate Affairs Leaders in warm/active stage are priority Huddle and Salon candidates',priority:'High'});
+  if(t.includes('ESG Lead') && ['Active','Core'].includes(person.stage))
+    recs.push({product:'ESG Salon + Masterclass',reason:'ESG Leads benefit from curated salon conversations and Masterclass as participant or faculty',priority:'High'});
+  if(t.includes('Emerging Leader'))
+    recs.push({product:'Masterclass',reason:'Emerging Leaders are core Masterclass audience for growth acceleration',priority:'High'});
+  if(t.includes('Faculty Eligible'))
+    recs.push({product:'Faculty Role',reason:'Eligible to co-design and facilitate a HERDD Masterclass module',priority:'Medium'});
+  if(t.includes('Policy Influencer') && person.influence>=4)
+    recs.push({product:'Policy Salon',reason:'High-influence policy leaders shape HERDD\'s governance agenda',priority:'High'});
+  if(recs.length===0)
+    recs.push({product:'Boardroom Brief',reason:'Continue nurturing via Brief to progress relationship stage',priority:'Medium'});
+  return recs;
+}
+
+// ============ HELPERS ============
+function influenceBars(n) {
+  let h='<div class="influence-bar">';
+  for(let i=1;i<=5;i++) h+=`<div class="inf-dot ${i<=n?'inf-on':'inf-off'}"></div>`;
+  return h+'</div>';
+}
+
+function stageClass(s) {
+  const m={'Cold':'stage-cold','Warm':'stage-warm','Active':'stage-active','Core':'stage-core','Reached Out':'stage-reached','Proposed':'stage-proposed','Negotiation':'stage-negotiation','Approved':'stage-approved','Complete':'stage-complete'};
+  return m[s]||'stage-cold';
+}
+
+function tagClass(tag) {
+  const eng=['Brief Subscriber','Huddle Participant','Salon Guest','Masterclass Participant'];
+  const elig=['Huddle Eligible','Salon Eligible','Masterclass Eligible','Faculty Eligible'];
+  if(eng.includes(tag)) return 'tag-blue';
+  if(elig.includes(tag)) return 'tag-green';
+  return 'tag-purple';
+}
+
+function fmtDate(d) {
+  if(!d) return '—';
+  const dt = new Date(d);
+  return dt.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+}
+
+function sgdToPhp(sgd) { return (sgd * SGD_PHP).toLocaleString('en-PH',{maximumFractionDigits:0}); }
+
+// ============ PEOPLE TABLE ============
+function renderPeopleTable(data) {
+  const tbody = document.getElementById('people-tbody');
+  if(!data.length){
+    tbody.innerHTML=`<tr><td colspan="9" style="text-align:center;padding:60px;color:var(--text3)">No people found.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = data.map(p=>{
+    const rec = getRecommendations(p)[0];
+    return `<tr onclick="openProfile('${p.id}')" ${selectedPersonId===p.id?'class="selected"':''}>
+      <td><span class="herdd-id">${p.id}</span></td>
+      <td><div class="person-name">${p.name}</div></td>
+      <td><div class="co-text">${p.company}</div></td>
+      <td><span class="role-text">${p.role}</span></td>
+      <td><span class="role-text">${p.industry}</span></td>
+      <td>${influenceBars(p.influence)}</td>
+      <td><span class="stage-pill ${stageClass(p.stage)}">${p.stage}</span></td>
+      <td><div class="action-suggest">${rec?`<span class="${rec.priority==='High'?'action-high':'action-med'}">→ ${rec.product}</span>`:''}</div></td>
+      <td onclick="event.stopPropagation()">
+        <button class="btn btn-danger btn-xs" onclick="deletePerson('${p.id}')">Delete</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function filterPeople() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  const stage = document.getElementById('filter-stage').value;
+  const industry = document.getElementById('filter-industry').value;
+  const inf = document.getElementById('filter-influence').value;
+  let data = people.filter(p=>{
+    if(q && !p.name.toLowerCase().includes(q) && !p.company.toLowerCase().includes(q) && !p.role.toLowerCase().includes(q)) return false;
+    if(stage && p.stage!==stage) return false;
+    if(industry && p.industry!==industry) return false;
+    if(inf && p.influence<parseInt(inf)) return false;
+    if(activeTagFilters.length && !activeTagFilters.every(t=>p.tags.includes(t))) return false;
+    return true;
+  });
+  renderPeopleTable(data);
+  document.getElementById('people-count').textContent = people.length;
+}
+
+function toggleTagFilter(tag, el) {
+  const idx = activeTagFilters.indexOf(tag);
+  if(idx>-1){activeTagFilters.splice(idx,1);el.classList.remove('active');}
+  else{activeTagFilters.push(tag);el.classList.add('active');}
+  filterPeople();
+}
+
+function deletePerson(id) {
+  const p = people.find(x=>x.id===id);
+  if(!confirm(`Remove ${p?p.name:id} from the HERDD network?`)) return;
+  people = people.filter(x=>x.id!==id);
+  if(selectedPersonId===id) closePanel();
+  filterPeople();
+  showToast(`${p?p.name:id} removed`);
+}
+
+// ============ PROFILE PANEL ============
+function openProfile(id) {
+  selectedPersonId = id;
+  const p = people.find(x=>x.id===id);
+  if(!p) return;
+  document.getElementById('p-id').textContent = p.id;
+  document.getElementById('p-name').textContent = p.name;
+  document.getElementById('p-role').textContent = p.role;
+  document.getElementById('p-company').textContent = p.company;
+  document.getElementById('p-industry').textContent = p.industry;
+  document.getElementById('p-source').textContent = p.source;
+  document.getElementById('p-influence').innerHTML = influenceBars(p.influence);
+  document.getElementById('p-stage').innerHTML = `<span class="stage-pill ${stageClass(p.stage)}">${p.stage}</span>`;
+  document.getElementById('p-tags').innerHTML = p.tags.map(t=>`<span class="tag ${tagClass(t)}">${t}</span>`).join('');
+  renderTimeline(p);
+  const recs = getRecommendations(p);
+  document.getElementById('p-recommendations').innerHTML = recs.map(r=>`
+    <div class="recommend-card">
+      <div class="recommend-product">${r.product}</div>
+      <div class="recommend-reason">${r.reason}</div>
+      <span class="recommend-priority ${r.priority==='High'?'priority-high':'priority-med'}">${r.priority} Priority</span>
+    </div>`).join('');
+  document.getElementById('p-notes').value = p.notes||'';
+  document.getElementById('profile-panel').classList.remove('hidden');
+  filterPeople();
+}
+
+function renderTimeline(p) {
+  const tl = (p.timeline||[]).slice().reverse();
+  document.getElementById('p-timeline').innerHTML = tl.length ? tl.map((item,i)=>`
+    <div class="timeline-item">
+      <div style="position:relative"><div class="timeline-dot"></div>${i<tl.length-1?'<div class="timeline-line"></div>':''}</div>
+      <div class="timeline-content">
+        <div class="timeline-event">${item.event}</div>
+        <div class="timeline-date">${fmtDate(item.date)}</div>
+        <span class="tag timeline-tag ${tagClass(item.tag)}">${item.tag}</span>
+        ${item.notes?`<div style="font-size:11px;color:var(--text3);margin-top:4px">${item.notes}</div>`:''}
+      </div>
+    </div>`).join('') : '<div style="color:var(--text3);font-size:12px">No engagement history yet.</div>';
+}
+
+function closePanel() {
+  selectedPersonId = null;
+  document.getElementById('profile-panel').classList.add('hidden');
+  filterPeople();
+}
+
+function saveNotes() {
+  if(!selectedPersonId) return;
+  const p = people.find(x=>x.id===selectedPersonId);
+  if(p) p.notes = document.getElementById('p-notes').value;
+}
+
+function openAddEngagementModal() {
+  if(!selectedPersonId) return;
+  currentEngagementPersonId = selectedPersonId;
+  document.getElementById('eng-date').value = new Date().toISOString().split('T')[0];
+  document.getElementById('engagement-modal').classList.add('open');
+}
+
+function saveEngagement() {
+  const event = document.getElementById('eng-event').value.trim();
+  if(!event){showToast('Event name is required');return;}
+  const p = people.find(x=>x.id===currentEngagementPersonId);
+  if(!p) return;
+  p.timeline = p.timeline||[];
+  p.timeline.push({
+    event,
+    date: document.getElementById('eng-date').value,
+    tag: document.getElementById('eng-tag').value,
+    notes: document.getElementById('eng-notes').value.trim()
+  });
+  closeModal('engagement-modal');
+  document.getElementById('eng-event').value='';
+  document.getElementById('eng-notes').value='';
+  openProfile(currentEngagementPersonId);
+  showToast('Engagement entry added');
+}
+
+// ============ BRIEFS ============
+function renderBriefs() {
+  document.getElementById('briefs-count').textContent = briefs.length;
+  const tbody = document.getElementById('briefs-tbody');
+  tbody.innerHTML = briefs.map((b,i)=>`
+    <tr>
+      <td><div class="person-name">${b.name}</div><div class="co-text">${b.email}</div></td>
+      <td>${b.company||'—'}</td>
+      <td class="role-text">${b.role||'—'}</td>
+      <td class="role-text">${b.industry||'—'}</td>
+      <td style="color:var(--text3);font-size:12px">${fmtDate(b.date)}</td>
+      <td><span class="eng-pill eng-${(b.engagement||'').toLowerCase()}">${b.engagement||'—'}</span></td>
+      <td>${b.hid?`<span class="herdd-id converted-yes">${b.hid}</span>`:'<span class="converted-no">—</span>'}</td>
+      <td>
+        <div style="display:flex;gap:6px">
+          ${!b.hid?`<button class="btn btn-ghost btn-xs" onclick="briefToPerson(${i})">→ Add to DB</button>`:''}
+          <button class="btn btn-danger btn-xs" onclick="deleteBrief(${i})">✕</button>
+        </div>
+      </td>
+    </tr>`).join('');
+}
+
+function briefToPerson(idx) {
+  const b = briefs[idx];
+  const id = `HERDD-${String(nextId++).padStart(4,'0')}`;
+  people.push({
+    id, name:b.name, company:b.company||'', role:b.role||'', industry:b.industry||'FMCG',
+    influence:2, stage:'Cold', source:'Boardroom Briefs',
+    tags:['Brief Subscriber'], notes:'',
+    timeline:[{event:'Added from Boardroom Briefs',date:new Date().toISOString().split('T')[0],tag:'Brief Subscriber'}]
+  });
+  briefs[idx].hid = id;
+  renderBriefs();
+  filterPeople();
+  showToast(`${b.name} added as ${id}`);
+}
+
+function deleteBrief(idx) {
+  if(!confirm(`Remove ${briefs[idx].name} from Briefs?`)) return;
+  briefs.splice(idx,1);
+  renderBriefs();
+}
+
+function handleCSV(e) {
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const lines = ev.target.result.split('\n').filter(l=>l.trim());
+    if(lines.length<2){showToast('CSV appears empty');return;}
+    const headers = lines[0].split(',').map(h=>h.trim().toLowerCase().replace(/['"]/g,''));
+    const findCol = (...keys) => {
+      for(const k of keys){const idx=headers.findIndex(h=>h.includes(k));if(idx>=0)return idx;}
+      return -1;
+    };
+    const ni=findCol('first','name'); const ei=findCol('email'); const ci=findCol('company','organization');
+    const ri=findCol('role','title','job'); const indi=findCol('industry','sector');
+    let added=0;
+    for(let i=1;i<lines.length;i++){
+      const cols=lines[i].split(',').map(c=>c.trim().replace(/^"|"$/g,''));
+      const email=(ei>=0?cols[ei]:'').trim();
+      if(!email) continue;
+      if(briefs.find(b=>b.email===email)) continue;
+      briefs.push({
+        name: ni>=0?cols[ni]:'Unknown',
+        email,
+        company: ci>=0?cols[ci]:'',
+        role: ri>=0?cols[ri]:'',
+        industry: indi>=0?cols[indi]:'',
+        date: new Date().toISOString().split('T')[0],
+        engagement:'Opened', hid:''
+      });
+      added++;
+    }
+    const prev=document.getElementById('csv-preview');
+    prev.style.display='block';
+    prev.textContent=`✓ Imported ${added} new subscriber${added!==1?'s':''} from ${file.name}`;
+    renderBriefs();
+    showToast(`${added} subscribers imported`);
+    e.target.value='';
+  };
+  reader.readAsText(file);
+}
+
+// ============ EVENTS ============
+function renderEvents() {
+  const typeColor = {Huddle:'event-huddle',Salon:'event-salon',Masterclass:'event-masterclass',Brief:''};
+  const statusColor = {'Proposal':'stage-cold','Negotiated':'stage-warm','Ongoing':'stage-active','Project Close':'stage-core'};
+  document.getElementById('events-grid').innerHTML = events.map(ev=>{
+    const profit = (ev.revenue||0)-(ev.cost||0);
+    const done = REPORT_ITEMS.filter(r=>ev.reportChecklist&&ev.reportChecklist[r.key]).length;
+    return `<div class="event-card" onclick="openEventDetail('${ev.id}')">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between">
+        <div class="event-type ${typeColor[ev.type]||''}">${ev.type}</div>
+        <span class="stage-pill ${statusColor[ev.status]||'stage-cold'}" style="font-size:10px">${ev.status}</span>
+      </div>
+      <div class="event-name">${ev.name}</div>
+      <div class="event-date">${fmtDate(ev.date)} · ${ev.venue||'TBC'}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px">
+        <div><div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em">Participants</div><div style="font-size:15px;font-weight:500;color:var(--text);margin-top:2px">${ev.participants||0}</div></div>
+        <div><div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em">Cost SGD</div><div style="font-size:15px;font-weight:500;color:var(--text);margin-top:2px">${(ev.cost||0).toLocaleString()}</div></div>
+        <div><div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em">Profit SGD</div><div style="font-size:15px;font-weight:500;color:${profit>=0?'var(--green)':'var(--red)'};margin-top:2px">${profit>=0?'+':''}${profit.toLocaleString()}</div></div>
+      </div>
+      <div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between">
+        <div style="font-size:11px;color:var(--text3)">${ev.sponsors?ev.sponsors.length:0} sponsor${ev.sponsors&&ev.sponsors.length!==1?'s':''}</div>
+        <div style="font-size:11px;color:${done===7?'var(--green)':'var(--text3)'}">Report ${done}/7</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openEventDetail(id) {
+  selectedEventId = id;
+  const ev = events.find(e=>e.id===id);
+  if(!ev) return;
+  const typeColor = {Huddle:'event-huddle',Salon:'event-salon',Masterclass:'event-masterclass'};
+  document.getElementById('ed-type').innerHTML=`<span class="${typeColor[ev.type]||''}">${ev.type}</span>`;
+  document.getElementById('ed-name').textContent = ev.name;
+  document.getElementById('ed-meta').textContent = `${fmtDate(ev.date)} · ${ev.venue||'TBC'} · ${ev.participants||0} participants`;
+  const statusColor={'Proposal':'stage-cold','Negotiated':'stage-warm','Ongoing':'stage-active','Project Close':'stage-core'};
+  document.getElementById('ed-actions').innerHTML=`
+    <span class="stage-pill ${statusColor[ev.status]||'stage-cold'}">${ev.status}</span>
+    <button class="btn btn-ghost btn-sm" onclick="openEditEventStatus('${ev.id}')">Change Status</button>
+    <button class="btn btn-danger btn-sm" onclick="deleteEvent('${ev.id}')">Delete Event</button>`;
+  renderEvtOverview(ev);
+  renderEvtSponsors(ev);
+  renderEvtReport(ev);
+  switchEvtTab('overview', document.querySelector('.evt-tab'));
+  document.getElementById('event-detail').classList.add('open');
+}
+
+function renderEvtOverview(ev) {
+  const profit = (ev.revenue||0)-(ev.cost||0);
+  document.getElementById('etab-overview').innerHTML=`
+    <div class="section-divider">Financial Summary</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px">
+      <div class="stat-card"><div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Cost</div>
+        <div style="font-size:20px;font-weight:500;color:var(--text)">SGD ${(ev.cost||0).toLocaleString()}</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:4px">PHP ${sgdToPhp(ev.cost||0)}</div></div>
+      <div class="stat-card"><div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Revenue</div>
+        <div style="font-size:20px;font-weight:500;color:var(--text)">SGD ${(ev.revenue||0).toLocaleString()}</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:4px">PHP ${sgdToPhp(ev.revenue||0)}</div></div>
+      <div class="stat-card"><div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Profit / Loss</div>
+        <div style="font-size:20px;font-weight:500;color:${profit>=0?'var(--green)':'var(--red)'}">${profit>=0?'+':''}SGD ${profit.toLocaleString()}</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:4px">PHP ${sgdToPhp(Math.abs(profit))}</div></div>
+    </div>
+    <div class="section-divider">Event Details</div>
+    <div class="meta-row"><span class="meta-label">Description</span><span class="meta-value" style="line-height:1.6">${ev.desc||'—'}</span></div>
+    <div class="meta-row"><span class="meta-label">Venue</span><span class="meta-value">${ev.venue||'—'}</span></div>
+    <div class="meta-row"><span class="meta-label">Participants</span><span class="meta-value">${ev.participants||0}</span></div>
+    <div style="margin-top:16px">
+      <button class="btn btn-ghost btn-sm" onclick="openEditEventModal('${ev.id}')">Edit Event Details</button>
+    </div>`;
+}
+
+function renderEvtSponsors(ev) {
+  const tierColors = {'Title':'tag-purple','Supporting Sponsor':'tag-blue','Community Partner':'tag-green','Network Partner':'tag-blue'};
+  const sponsorHtml = (ev.sponsors&&ev.sponsors.length) ? ev.sponsors.map((s,i)=>`
+    <div class="sponsor-entry">
+      <button class="sponsor-remove" onclick="removeSponsor('${ev.id}',${i})">×</button>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <span class="tag ${tierColors[s.tier]||'tag-blue'}">${s.tier}</span>
+        <span class="tag" style="background:var(--bg4);color:var(--text3)">${s.type}</span>
+        ${s.report?'<span class="tag tag-green" style="font-size:10px">Report Sent</span>':'<span class="tag" style="background:rgba(255,107,107,0.1);color:var(--red);font-size:10px">Report Pending</span>'}
+      </div>
+      <div style="font-weight:500;font-size:14px;color:var(--text);margin-bottom:2px">${s.name}</div>
+      <div style="font-size:12px;color:var(--text2);margin-bottom:8px">${s.contact||'—'}</div>
+      ${s.type==='Cash'?`<div class="currency-row">
+        <div class="currency-badge">SGD ${(s.amountSgd||0).toLocaleString()}</div>
+        <div style="font-size:11px;color:var(--text3)">≈</div>
+        <div class="currency-badge">PHP ${sgdToPhp(s.amountSgd||0)}</div>
+      </div>`:s.amountSgd?`<div class="currency-badge">In-kind value ≈ SGD ${(s.amountSgd||0).toLocaleString()} / PHP ${sgdToPhp(s.amountSgd||0)}</div>`:''}
+      <div style="margin-top:10px">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--text2)">
+          <input type="checkbox" ${s.report?'checked':''} onchange="toggleSponsorReport('${ev.id}',${i},this.checked)" style="accent-color:var(--accent)">
+          Sponsor report complete
+        </label>
+      </div>
+    </div>`).join('') : '<div style="color:var(--text3);font-size:13px;padding:8px 0">No sponsors logged yet.</div>';
+
+  document.getElementById('etab-sponsors').innerHTML=`
+    <div class="section-divider">Sponsors</div>
+    ${sponsorHtml}
+    <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="openAddSponsorModal('${ev.id}')">+ Add Sponsor</button>`;
+}
+
+function renderEvtReport(ev) {
+  const cl = ev.reportChecklist||{};
+  const done = REPORT_ITEMS.filter(r=>cl[r.key]).length;
+  document.getElementById('etab-report').innerHTML=`
+    <div class="section-divider">Post-Event Report Checklist — ${done}/${REPORT_ITEMS.length} Complete</div>
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-lg);padding:4px 16px;margin-bottom:16px">
+      ${REPORT_ITEMS.map(r=>`
+        <div class="checklist-item">
+          <div class="checklist-check ${cl[r.key]?'done':''}" onclick="toggleChecklist('${ev.id}','${r.key}',this)"></div>
+          <div>
+            <div class="checklist-label">${r.label}</div>
+            <div class="checklist-desc">${r.desc}</div>
+          </div>
+        </div>`).join('')}
+    </div>
+    <div style="font-size:12px;color:var(--text3)">Check each item as it is completed and submitted to the sponsor.</div>`;
+}
+
+function toggleChecklist(evId, key, el) {
+  const ev = events.find(e=>e.id===evId);
+  if(!ev) return;
+  ev.reportChecklist = ev.reportChecklist||{};
+  ev.reportChecklist[key] = !ev.reportChecklist[key];
+  el.classList.toggle('done');
+  // Update count in header
+  const done = REPORT_ITEMS.filter(r=>ev.reportChecklist[r.key]).length;
+  const header = document.querySelector('#etab-report .section-divider');
+  if(header) header.textContent=`Post-Event Report Checklist — ${done}/${REPORT_ITEMS.length} Complete`;
+  renderEvents();
+}
+
+function removeSponsor(evId, idx) {
+  const ev = events.find(e=>e.id===evId);
+  if(!ev||!ev.sponsors) return;
+  ev.sponsors.splice(idx,1);
+  renderEvtSponsors(ev);
+  renderEvents();
+}
+
+function toggleSponsorReport(evId, idx, val) {
+  const ev = events.find(e=>e.id===evId);
+  if(ev&&ev.sponsors&&ev.sponsors[idx]) ev.sponsors[idx].report=val;
+  renderEvtSponsors(ev);
+  renderEvents();
+}
+
+function switchEvtTab(name, el) {
+  ['overview','sponsors','report'].forEach(t=>{
+    document.getElementById('etab-'+t).style.display=t===name?'block':'none';
+  });
+  document.querySelectorAll('.evt-tab').forEach(t=>t.classList.remove('active'));
+  if(el) el.classList.add('active');
+}
+
+function closeEventDetail() {
+  document.getElementById('event-detail').classList.remove('open');
+  selectedEventId=null;
+}
+
+function deleteEvent(id) {
+  const ev = events.find(e=>e.id===id);
+  if(!confirm(`Delete "${ev?ev.name:id}"?`)) return;
+  events = events.filter(e=>e.id!==id);
+  closeEventDetail();
+  renderEvents();
+  showToast('Event deleted');
+}
+
+function openEditEventStatus(id) {
+  const ev = events.find(e=>e.id===id);
+  if(!ev) return;
+  const opts = ['Proposal','Negotiated','Ongoing','Project Close'];
+  const cur = opts.indexOf(ev.status);
+  const newStatus = prompt('Change status to:\n1. Proposal\n2. Negotiated\n3. Ongoing\n4. Project Close\n\nEnter number:');
+  const n = parseInt(newStatus);
+  if(n>=1&&n<=4){ev.status=opts[n-1];openEventDetail(id);renderEvents();showToast('Status updated');}
+}
+
+function openEditEventModal(id) {
+  showToast('Edit via the full event form — coming in next update');
+}
+
+// ADD SPONSOR MODAL (inline)
+function openAddSponsorModal(evId) {
+  const overlay = document.createElement('div');
+  overlay.className='modal-overlay open';
+  overlay.innerHTML=`<div class="modal">
+    <h2>Add Sponsor</h2>
+    <div class="form-row-2">
+      <div><label class="form-label">Sponsor Name *</label><input class="form-input" id="sp-name" placeholder="Company or Individual"></div>
+      <div><label class="form-label">Contact Person</label><input class="form-input" id="sp-contact" placeholder="Name"></div>
+    </div>
+    <div class="form-row-2">
+      <div><label class="form-label">Tier</label>
+        <select class="form-select" id="sp-tier"><option>Title</option><option>Supporting Sponsor</option><option>Community Partner</option><option>Network Partner</option></select>
+      </div>
+      <div><label class="form-label">Contribution Type</label>
+        <select class="form-select" id="sp-type"><option>Cash</option><option>In Kind</option></select>
+      </div>
+    </div>
+    <div class="form-row-2">
+      <div><label class="form-label">Amount (SGD)</label><input class="form-input" type="number" id="sp-amount" placeholder="0"></div>
+      <div style="display:flex;align-items:flex-end;padding-bottom:0">
+        <div id="sp-php" style="font-size:12px;color:var(--text3);padding-bottom:10px"></div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="this.closest('.modal-overlay').remove()">Cancel</button>
+      <button class="btn btn-primary" onclick="addSponsorSave('${evId}',this)">Add Sponsor</button>
+    </div>
+  </div>`;
+  overlay.querySelector('#sp-amount').addEventListener('input',function(){
+    const php = overlay.querySelector('#sp-php');
+    const val = parseFloat(this.value)||0;
+    php.textContent = val ? `≈ PHP ${sgdToPhp(val)}` : '';
+  });
+  overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove();});
+  document.body.appendChild(overlay);
+}
+
+function addSponsorSave(evId, btn) {
+  const overlay = btn.closest('.modal-overlay');
+  const name = overlay.querySelector('#sp-name').value.trim();
+  if(!name){showToast('Sponsor name required');return;}
+  const ev = events.find(e=>e.id===evId);
+  if(!ev) return;
+  ev.sponsors = ev.sponsors||[];
+  ev.sponsors.push({
+    name, contact:overlay.querySelector('#sp-contact').value.trim(),
+    tier:overlay.querySelector('#sp-tier').value,
+    type:overlay.querySelector('#sp-type').value,
+    amountSgd:parseFloat(overlay.querySelector('#sp-amount').value)||0,
+    report:false
+  });
+  overlay.remove();
+  renderEvtSponsors(ev);
+  renderEvents();
+  showToast(`${name} added as sponsor`);
+}
+
+// ============ TAGS ============
+function renderTags() {
+  const engTags=['Brief Subscriber','Huddle Participant','Salon Guest','Masterclass Participant'];
+  const eligTags=['Huddle Eligible','Salon Eligible','Masterclass Eligible','Faculty Eligible'];
+  const infTags=['Corporate Affairs Leader','ESG Lead','Policy Influencer','Decision Maker','Emerging Leader'];
+  function countTag(tag){return people.filter(p=>p.tags.includes(tag)).length;}
+  function tagList(tags){return tags.map(t=>`<div class="tag-list-item"><span>${t}</span><span class="tag-count">${countTag(t)}</span></div>`).join('');}
+  document.getElementById('tags-grid').innerHTML=`
+    <div class="tag-group engagement"><div class="tag-group-title">Engagement</div>${tagList(engTags)}</div>
+    <div class="tag-group eligibility"><div class="tag-group-title">Eligibility</div>${tagList(eligTags)}</div>
+    <div class="tag-group influence"><div class="tag-group-title">Influence</div>${tagList(infTags)}</div>`;
+}
+
+// ============ ANALYTICS ============
+function renderAnalytics() {
+  const total=people.length;
+  const briefSubs=people.filter(p=>p.tags.includes('Brief Subscriber')).length;
+  const huddleElig=people.filter(p=>p.tags.includes('Huddle Eligible')).length;
+  const salonReady=people.filter(p=>p.tags.includes('Salon Eligible')||p.tags.includes('Salon Guest')).length;
+  const core=people.filter(p=>p.stage==='Core').length;
+  document.getElementById('analytics-grid').innerHTML=`
+    <div class="stat-card"><div class="stat-num">${total}</div><div class="stat-label">Total Network</div><div class="stat-sub">${core} core members</div></div>
+    <div class="stat-card"><div class="stat-num">${briefSubs}</div><div class="stat-label">Brief Subscribers</div><div class="stat-sub">${briefs.length} total inbound</div></div>
+    <div class="stat-card"><div class="stat-num">${huddleElig}</div><div class="stat-label">Huddle Pool</div><div class="stat-sub">Eligible for next event</div></div>
+    <div class="stat-card"><div class="stat-num">${salonReady}</div><div class="stat-label">Salon-Ready</div><div class="stat-sub">Eligible or attending</div></div>`;
+  const industries={};
+  people.forEach(p=>{industries[p.industry]=(industries[p.industry]||0)+1;});
+  const maxI=Math.max(1,...Object.values(industries));
+  const stageData=[{label:'Core',count:people.filter(p=>p.stage==='Core').length},{label:'Active',count:people.filter(p=>p.stage==='Active').length},{label:'Warm',count:people.filter(p=>p.stage==='Warm').length},{label:'Cold',count:people.filter(p=>p.stage==='Cold').length}];
+  const maxS=Math.max(1,...stageData.map(x=>x.count));
+  document.getElementById('analytics-charts').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+      <div><div class="chart-title">By Industry</div>${Object.entries(industries).map(([k,v])=>`<div class="bar-row"><div class="bar-label">${k}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.round(v/maxI*100)}%"></div></div><div class="bar-val">${v}</div></div>`).join('')}</div>
+      <div><div class="chart-title">By Stage</div>${stageData.map(s=>`<div class="bar-row"><div class="bar-label">${s.label}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.round(s.count/maxS*100)}%"></div></div><div class="bar-val">${s.count}</div></div>`).join('')}</div>
+    </div>`;
+}
+
+// ============ VIEWS ============
+function showView(name) {
+  ['people','briefs','events','tags','analytics'].forEach(v=>{
+    const el=document.getElementById('view-'+v);
+    if(el) el.style.display=(v===name)?(v==='people'?'flex':'block'):'none';
+  });
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const nav=document.querySelector(`.nav-item[onclick="showView('${name}')"]`);
+  if(nav) nav.classList.add('active');
+  const titles={people:'People <span>Database</span>',briefs:'Boardroom <span>Briefs</span>',events:'<span>Events</span>',tags:'Tags <span>Manager</span>',analytics:'Network <span>Analytics</span>'};
+  document.getElementById('view-title').innerHTML=titles[name]||name;
+  const addBtn=document.getElementById('add-btn');
+  const addCfg={people:{text:'Add Person',fn:'openAddModal()'},briefs:{text:'Add Subscriber',fn:'openAddBriefModal()'},events:{text:'Log Event',fn:'openAddEventModal()'}};
+  if(addCfg[name]){addBtn.style.display='';addBtn.innerHTML=`<svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg> ${addCfg[name].text}`;addBtn.setAttribute('onclick',addCfg[name].fn);}
+  else{addBtn.style.display='none';}
+  document.getElementById('search-wrap').style.display=name==='people'?'':'none';
+  if(name==='briefs') renderBriefs();
+  if(name==='events') renderEvents();
+  if(name==='tags') renderTags();
+  if(name==='analytics') renderAnalytics();
+  if(name!=='people') closePanel();
+}
+
+// ============ MODALS ============
+function openAddModal(){document.getElementById('add-modal').classList.add('open');}
+function openAddBriefModal(){document.getElementById('brief-modal').classList.add('open');}
+function openAddEventModal(){document.getElementById('e-date').value=new Date().toISOString().split('T')[0];document.getElementById('event-modal').classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');clearFormFields();}
+document.querySelectorAll('.modal-overlay').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');});});
+
+function toggleTag(el,type){const c={eng:'sel-blue',elig:'sel-green',inf:'sel-purple'};const cls=c[type];el.classList.toggle(cls);}
+
+function clearFormFields(){
+  document.querySelectorAll('.tag-opt').forEach(t=>t.classList.remove('sel-blue','sel-green','sel-purple'));
+  ['f-name','f-company','f-role','b-name','b-email','b-company','b-role','e-name','e-participants','e-desc','e-venue','e-cost','e-revenue','eng-event','eng-notes'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+}
+
+function getSelectedTags(containerId, type) {
+  const c={eng:'sel-blue',elig:'sel-green',inf:'sel-purple'};
+  return Array.from(document.querySelectorAll(`#${containerId} .tag-opt.${c[type]}`)).map(el=>el.textContent.trim());
+}
+
+function savePerson(){
+  const name=document.getElementById('f-name').value.trim();
+  const company=document.getElementById('f-company').value.trim();
+  if(!name||!company){showToast('Name and company are required');return;}
+  const id=`HERDD-${String(nextId++).padStart(4,'0')}`;
+  const allTags=[...getSelectedTags('tag-eng','eng'),...getSelectedTags('tag-elig','elig'),...getSelectedTags('tag-inf','inf')];
+  people.push({id,name,company,role:document.getElementById('f-role').value.trim()||'—',industry:document.getElementById('f-industry').value,influence:parseInt(document.getElementById('f-influence').value),stage:document.getElementById('f-stage').value,source:document.getElementById('f-source').value,tags:allTags,notes:'',timeline:[{event:'Added to HERDD Network',date:new Date().toISOString().split('T')[0],tag:'New Entry'}]});
+  closeModal('add-modal');
+  filterPeople();
+  showToast(`${name} added as ${id}`);
+}
+
+function saveBrief(){
+  const name=document.getElementById('b-name').value.trim();
+  const email=document.getElementById('b-email').value.trim();
+  if(!name||!email){showToast('Name and email are required');return;}
+  briefs.unshift({name,email,company:document.getElementById('b-company').value.trim(),role:document.getElementById('b-role').value.trim(),industry:document.getElementById('b-industry').value,date:new Date().toISOString().split('T')[0],engagement:document.getElementById('b-engagement').value,hid:''});
+  closeModal('brief-modal');
+  renderBriefs();
+  showToast(`${name} added to Briefs`);
+}
+
+function saveEvent(){
+  const name=document.getElementById('e-name').value.trim();
+  if(!name){showToast('Event name is required');return;}
+  const id=`EVT-00${nextEvtId++}`;
+  events.unshift({id,name,type:document.getElementById('e-type').value,date:document.getElementById('e-date').value,venue:document.getElementById('e-venue').value.trim()||'Singapore',participants:parseInt(document.getElementById('e-participants').value)||0,desc:document.getElementById('e-desc').value.trim(),cost:parseFloat(document.getElementById('e-cost').value)||0,revenue:parseFloat(document.getElementById('e-revenue').value)||0,status:document.getElementById('e-status').value,reportChecklist:{},sponsors:[]});
+  closeModal('event-modal');
+  renderEvents();
+  showToast(`${name} logged`);
+}
+
+// ============ TOAST ============
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);}
+
+// ============ INIT ============
+filterPeople();
+document.getElementById('people-count').textContent=people.length;
+</script>
+</body>
+</html>
